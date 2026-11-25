@@ -1,0 +1,22 @@
+{
+  "name": "portafolio-eimy-ruiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio de Eimy Ruiz hecho con React y Next.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "lenis": "^1.3.28",
+    "lucide-react": "^1.79.0",
+    "motion": "^14.14.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  }
+}
