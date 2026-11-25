@@ -24,9 +24,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # Si tu repo NO se llama eimyruiz.github.io, descomenta y pon su nombre:
-      # - run: echo "NEXT_PUBLIC_BASE_PATH=/nombre-del-repo" >> $GITHUB_ENV
+      # La web vive en eimyruiz.github.io/Portafolio_EimyRuiz/, debe coincidir con el nombre del repo (mayúsculas incluidas)
       - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /Portafolio_EimyRuiz
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
