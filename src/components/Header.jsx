@@ -37,8 +37,8 @@ export default function Header() {
       <motion.header className={`top${solid && !open ? " top--solid" : ""}${open ? " top--open" : ""}`} id="top"
         animate={{ y: hidden && !open ? "-110%" : "0%" }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         onFocusCapture={() => setHidden(false)}>
-        <a href="#inicio" className="top__logo" aria-label="Eimy Ruiz, ir al inicio" {...magnet}>
-          <span>E</span><b>Eimy Ruiz</b>
+        <a href="#inicio" className="top__logo" aria-label="Ir al inicio" {...magnet}>
+          <span>E</span>
         </a>
         <div className="top__right">
           <nav className="top__nav" aria-label="Accesos rápidos">
@@ -61,7 +61,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <p className="overlay__foot">Medellín, Colombia ✦ Código, criterio y cuidado</p>
+        <p className="overlay__foot">Código, criterio y cuidado ✦</p>
       </div>
     </>
   );

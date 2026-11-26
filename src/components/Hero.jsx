@@ -30,7 +30,7 @@ export default function Hero() {
       <div className="hero__stage">
         <div className="hero__rail" aria-hidden="true">
           <span className="hero__year">2026</span>
-          <span className="hero__down">Desliza ↓</span>
+          <span className="hero__down">Desliza <b>↓</b></span>
         </div>
 
         <SplitText as="h1" className={`${mega} hero__title`} text="Portafolio" />
@@ -38,10 +38,10 @@ export default function Hero() {
         <div className="hero__copy">
           <Reveal as="p" className="hero__kicker">Desarrollo de software y backend</Reveal>
           <Reveal as="p" className="hero__lead">
-            Creo software que se siente bien y funciona de verdad, pensado para quien lo usa.
+            Diseño y desarrollo soluciones web a la medida: interfaces cuidadas, arquitectura sólida y una experiencia pensada en cada detalle.
           </Reveal>
-          <Reveal as="p" className="signature hero__sign"><span className="wipe">Eimy Ruiz</span></Reveal>
-          <Reveal as="p" className="hero__meta">Aprendiz ADSO · SENA — Medellín, Colombia</Reveal>
+          <Reveal as="p" className="signature hero__sign"><span className="wipe">Eimy Juliana Ruiz Torres</span></Reveal>
+          <Reveal as="p" className="hero__meta">Desarrolladora de software</Reveal>
           <Reveal as="p" className="hero__tags"><span>Portafolio creativo</span><i aria-hidden="true" /><RoleSlot /></Reveal>
           <Reveal className="hero__cta">
             <a className="btn btn--wine" href="#proyectos" {...magnet}>Ver proyectos <ArrowRight size={18} aria-hidden="true" /></a>
@@ -59,7 +59,7 @@ export default function Hero() {
           <div className="arch-ring" aria-hidden="true" />
           <svg className="orbit" viewBox="0 0 800 400" fill="none" aria-hidden="true"><ellipse cx="400" cy="200" rx="372" ry="130" transform="rotate(-17 400 200)" /></svg>
           {/* El título se repite dentro del arco en crema: cambia de color justo donde lo cruza */}
-          <ArchPhoto srcs={["assets/foto.jpg"]} alt="Retrato de Eimy Ruiz" hint="assets/foto.jpg">
+          <ArchPhoto srcs={["assets/foto.png", "assets/foto.jpg"]} alt="Retrato de Eimy Juliana Ruiz Torres" hint="assets/foto.png">
             <span className={`${mega} hero__title-in`} aria-hidden="true">
               {[..."Portafolio"].map((c, i) => <span className="ln" key={i}><span className="ch" style={{ "--i": i }}>{c}</span></span>)}
             </span>

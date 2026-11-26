@@ -6,16 +6,16 @@
 export const PORTFOLIO = {
   // ---- Contacto (deja "" lo que no quieras mostrar) ----
   contact: {
-    email: "tucorreo@gmail.com",                   // <-- CAMBIA ESTO por tu correo real
-    github: "https://github.com/eimyruiz",
+    email: "eimy319juliana@gmail.com",
+    github: "https://github.com/EimyRuiz",
     linkedin: "",                                   // ej: "https://www.linkedin.com/in/tu-usuario"
-    whatsapp: "",                                   // solo números con indicativo, ej: "573001234567"
+    whatsapp: "573217337376",
     cv: "",                                         // ej: "assets/CV-Eimy-Ruiz.pdf"
   },
 
   // ---- Frases que rotan en el hero ----
   roles: [
-    "Desarrolladora de software",
+    "Frontend con alma visual",
     "Backend con Django",
     "Interfaces limpias",
     "Calidad de software",
@@ -45,88 +45,71 @@ export const PORTFOLIO = {
   // cats: web | backend | calidad   ·   status: "En curso" (opcional)
   projects: [
     {
-      title: "HI-TRAMATIC",
-      status: "En curso",
-      cats: ["web", "backend"],
-      summary: "Sitio web y tienda para el taller de mecánica automotriz de mi familia. Proyecto personal en construcción.",
-      description: "Proyecto personal que estoy construyendo para el taller de mi familia, especializado en cajas automáticas, repuestos y diagnóstico. Lo desarrollo con lo que aprendí en el SENA y con lo que sigo aprendiendo.",
-      tags: ["Django", "PostgreSQL", "HTMX", "Alpine.js"],
-      highlights: [
-        "Agendamiento de citas y sitio público con los servicios del taller",
-        "Tienda con carrito, registro de clientes y comprobante de compra",
-        "Panel para el cliente (perfil, pedidos y citas) y panel de administración",
-        "Desarrollo por fases: sitio y citas, tienda y pagos, y después facturación",
-      ],
-      demo: "",
-      code: "",
-    },
-    {
       title: "EDUCAN",
+      subtitle: "Entrenamiento canino profesional",
+      art: "dog",
       cats: ["web", "backend"],
-      summary: "Plataforma de adiestramiento canino que conecta dueños con entrenadores, con tienda y blog social.",
-      description: "Nació de mi experiencia real como adiestradora. Reúne servicios de entrenamiento, una tienda de productos para mascotas y un blog donde los usuarios comparten casos de sus perros.",
+      summary: "Plataforma de adiestramiento canino con tienda en línea y comunidad para dueños de mascotas.",
+      description: "Mi proyecto más personal. Nace de mi experiencia como adiestradora: muchas personas buscan adiestramiento en lugares equivocados y no encuentran a alguien que entienda a su mascota. EDUCAN las conecta con adiestradores confiables, que incluso pueden mostrar su certificado para dar más seguridad.",
       tags: ["Python", "Django", "DRF", "Bootstrap 5", "SQLite"],
       highlights: [
-        "Tres roles de usuario: cliente, adiestrador y administrador",
-        "API REST con CRUD por recurso y documentación automática",
-        "Tienda con carrito, detalle de compra y descuentos",
-        "Blog tipo red social con reacciones y comentarios",
+        "Adiestradores verificados, con certificado visible para el cliente",
+        "Tienda en línea con carrito, detalle de compra y descuentos",
+        "Comunidad tipo red social con publicaciones, reacciones y comentarios",
+        "Tres roles de usuario (cliente, adiestrador y administrador) y API REST documentada",
       ],
-      demo: "https://eimyruiz.github.io/EDUCAN__/",
-      code: "https://github.com/eimyruiz",
+      demo: "https://eimyruiz.pythonanywhere.com",
+      code: "https://github.com/EimyRuiz/EduCanSQlite",
     },
     {
-      title: "ALQUIPC",
+      title: "HI-TRAMATIC",
+      subtitle: "Taller de mecánica automotriz",
+      art: "car",
+      status: "En curso",
+      cats: ["web", "backend"],
+      summary: "Plataforma web para una empresa de mecánica automotriz: servicios, citas y venta de repuestos.",
+      description: "Sitio y tienda para Hi-Tramatic, empresa de mecánica automotriz que ofrece scanner, diagnóstico profesional, mantenimiento completo, programación y reparación de módulos, reparación de computadoras automotrices y venta de repuestos.",
+      tags: ["Django", "PostgreSQL", "HTMX", "Alpine.js"],
+      highlights: [
+        "Catálogo de servicios: scanner, diagnóstico, mantenimiento y programación de módulos",
+        "Agendamiento de citas para los clientes del taller",
+        "Tienda de repuestos con carrito y comprobante de compra",
+        "Panel de cliente y panel de administración",
+      ],
+      demo: "",
+      code: "https://github.com/EimyRuiz/Hi-Tramatic",
+    },
+    {
+      title: "HOME TECNO",
+      subtitle: "Servicio técnico de celulares",
+      art: "phone",
+      status: "En curso",
       cats: ["web"],
-      summary: "Software para gestionar el alquiler de equipos de cómputo.",
-      description: "Aplicación desarrollada durante mi formación en ADSO para administrar el préstamo y alquiler de equipos de cómputo de forma ordenada.",
-      tags: ["Gestión", "ADSO"],
-      highlights: ["Registro y control de equipos", "Gestión de alquileres", "Evaluada con un cuestionario de calidad en uso"],
+      summary: "Sitio web para un servicio técnico especializado en reparación de celulares en Sabaneta.",
+      description: "Plataforma para Home Tecno, servicio técnico de celulares en Sabaneta (Antioquia), pensada para presentar sus servicios con claridad y facilitar que los clientes los contacten.",
+      tags: ["Frontend", "Diseño web", "Responsive"],
+      highlights: [
+        "Servicios de pantallas: cambio de display y visores",
+        "Carga y microelectrónica: puertos de carga, huella, sonido, táctil y micrófono",
+        "Soporte adicional: blindajes y desbloqueo de cuentas",
+        "Diseño adaptable a celular y enlace directo a sus redes",
+      ],
       demo: "",
-      code: "",
-    },
-    {
-      title: "Alquiler de habitaciones",
-      cats: ["web", "calidad"],
-      summary: "Mini app para alquilar habitaciones y apartamentos, probada de punta a punta.",
-      description: "Plataforma de alquiler construida con Node.js y Supabase, con pruebas end-to-end automatizadas usando Playwright.",
-      tags: ["Node.js", "Supabase", "Playwright"],
-      highlights: ["Flujos principales automatizados con Playwright", "Datos y autenticación con Supabase", "Investigación y documentación de la herramienta de pruebas"],
-      demo: "",
-      code: "",
-    },
-    {
-      title: "Calidad y seguridad",
-      cats: ["calidad"],
-      summary: "Pruebas de carga y de seguridad aplicadas sobre EDUCAN.",
-      description: "Plan de pruebas para medir el rendimiento con JMeter y detectar vulnerabilidades con OWASP ZAP, con su respectiva documentación.",
-      tags: ["JMeter", "OWASP ZAP", "Postman"],
-      highlights: ["Pruebas de carga con JMeter", "Análisis de vulnerabilidades con OWASP ZAP", "Informes y evidencias documentadas"],
-      demo: "",
-      code: "",
-    },
-    {
-      title: "Pasarela de pagos",
-      cats: ["backend"],
-      summary: "Integración de pagos en línea con Wompi para un taller.",
-      description: "Trabajo real para un negocio: primero se prueba el flujo de pago en el entorno de pruebas (sandbox) y después se pasa a producción.",
-      tags: ["Wompi", "API", "Sandbox"],
-      highlights: ["Integración con la API de Wompi", "Pruebas en sandbox antes de producción", "Pensada para un negocio real"],
-      demo: "",
-      code: "",
+      code: "https://github.com/EimyRuiz/Hometecno",
     },
   ],
 };
 
-export const FILTER_LABELS = { todos: "Todos", web: "Web", backend: "Backend", calidad: "Calidad" };
+export const FILTER_LABELS = { todos: "Todos", web: "Web", backend: "Backend" };
 
 export const ALL_SKILLS = [...new Set(PORTFOLIO.skills.flatMap((c) => c.items.map((i) => i[0])))];
 
 export const TIMELINE = [
-  { date: "Ahora", title: "HI-TRAMATIC · proyecto personal", text: "Sitio web y tienda para el taller de mi familia, construido con lo que aprendí en el SENA." },
-  { date: "2026", title: "Etapa productiva (prácticas)", text: "Paso del aula a un entorno real de trabajo, aplicando todo lo construido durante la formación." },
-  { date: "2025 – 2026", title: "Tecnólogo en Análisis y Desarrollo de Software · SENA", text: "Desarrollo web full stack, bases de datos, calidad de software, seguridad y documentación técnica." },
-  { date: "En paralelo", title: "Adiestradora canina", text: "Valoración, clases y acompañamiento a dueños y mascotas. Una experiencia que inspiró EDUCAN." },
+  { date: "En proceso", title: "Hi-Tramatic y Home Tecno", text: "Desarrollo de las plataformas web de dos negocios reales: un taller de mecánica automotriz y un servicio técnico de celulares." },
+  { date: "2026", title: "Construcción de EDUCAN", text: "Plataforma de adiestramiento canino con tienda en línea, comunidad y adiestradores certificados." },
+  { date: "2025 – 2026", title: "Tecnología en Análisis y Desarrollo de Software · SENA", text: "Desarrollo web full stack, bases de datos, calidad de software, seguridad y documentación técnica." },
+  { date: "2026", title: "Construcción de bases de datos en MySQL", text: "Diseño, modelado y consultas de bases de datos relacionales." },
+  { date: "Formación", title: "Bachillerato", text: "Bachiller académico." },
 ];
 
 // "Cómo trabajo": pasos del proceso
