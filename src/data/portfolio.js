@@ -11,6 +11,9 @@ export const PORTFOLIO = {
     linkedin: "",                                   // ej: "https://www.linkedin.com/in/tu-usuario"
     whatsapp: "573217337376",
     cv: "",                                         // ej: "assets/CV-Eimy-Ruiz.pdf"
+    // Clave de https://web3forms.com (gratis): pega aquí la "Access Key" que te llega al correo.
+    // Con la clave, el formulario envía el mensaje directo a tu correo. Sin ella, abre la app de correo del visitante.
+    formKey: "2b0aa5b6-d8c0-4995-a8e4-6d4f7860c8fa",
   },
 
   // ---- Frases que rotan en el hero ----

@@ -45,17 +45,43 @@ export default function Contact() {
     catch { toast("No se pudo copiar, selecciónalo manualmente"); }
   };
 
-  const submit = (e) => {
+  const [sending, setSending] = useState(false);
+
+  const submit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     const data = Object.fromEntries(new FormData(form.current));
+    if (data.botcheck) return; // campo oculto: solo lo llenan los bots
     const bad = Object.keys(RULES).filter((k) => check(k, data[k] || ""));
     if (bad.length) { form.current.elements[bad[0]].focus(); return; }
-    const subject = encodeURIComponent(`Contacto desde tu portafolio — ${data.nombre.trim()}`);
-    const body = encodeURIComponent(`${data.mensaje.trim()}\n\n— ${data.nombre.trim()}\n${data.email.trim()}`);
-    toast("Abriendo tu aplicación de correo…");
-    window.location.href = `mailto:${C.email}?subject=${subject}&body=${body}`;
-    form.current.reset();
-    setErrors({});
+    const nombre = data.nombre.trim(), email = data.email.trim(), mensaje = data.mensaje.trim();
+    const subject = `Contacto desde tu portafolio — ${nombre}`;
+    const done = () => { form.current.reset(); setErrors({}); };
+
+    // Sin clave de Web3Forms: se abre la app de correo del visitante con el mensaje listo.
+    if (!C.formKey) {
+      toast("Abriendo tu aplicación de correo…");
+      window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${mensaje}\n\n— ${nombre}\n${email}`)}`;
+      done();
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: C.formKey, subject, from_name: "Portafolio", name: nombre, email, replyto: email, message: mensaje }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error(json.message);
+      toast("¡Mensaje enviado! Te responderé pronto ✓");
+      done();
+    } catch {
+      toast("No se pudo enviar. Intenta de nuevo o escríbeme directo al correo.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -73,8 +99,9 @@ export default function Contact() {
             <Field name="mensaje" label="Mensaje" error={errors.mensaje} onCheck={check}>
               {(p) => <textarea rows={2} placeholder="Cuéntame sobre tu proyecto…" required {...p} />}
             </Field>
-            <button className="btn btn--ghost" type="submit" {...magnet}>
-              Enviar
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" hidden />
+            <button className="btn btn--ghost" type="submit" disabled={sending} aria-busy={sending} {...magnet}>
+              {sending ? "Enviando…" : "Enviar"}
               <Send size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </form>

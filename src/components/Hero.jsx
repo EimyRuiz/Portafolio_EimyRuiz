@@ -4,13 +4,12 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import SplitText from "./SplitText";
 import RoleSlot from "./RoleSlot";
-import ArchPhoto from "./ArchPhoto";
 import Reveal from "./Reveal";
 import Spheres from "./Spheres";
 import Sprig from "./Sprig";
 import { useApp } from "./AppProvider";
 import { PORTFOLIO } from "@/data/portfolio";
-import { depth, magnet, parallax } from "@/lib/pointer";
+import { magnet, parallax } from "@/lib/pointer";
 import { asset } from "@/lib/utils";
 
 export default function Hero() {
@@ -51,19 +50,16 @@ export default function Hero() {
         </div>
 
         <Reveal className="hero__visual" variant="fade">
-          <i className="disc disc--halo" aria-hidden="true" {...depth(-10)} />
           <Sprig className="sprig--l" />
           <Sprig className="sprig--l2" />
           <Sprig className="sprig--r" />
           <Sprig className="sprig--r2" />
           <div className="arch-ring" aria-hidden="true" />
           <svg className="orbit" viewBox="0 0 800 400" fill="none" aria-hidden="true"><ellipse cx="400" cy="200" rx="372" ry="130" transform="rotate(-17 400 200)" /></svg>
-          {/* El título se repite dentro del arco en crema: cambia de color justo donde lo cruza */}
-          <ArchPhoto srcs={["assets/foto.png", "assets/foto.jpg"]} alt="Retrato de Eimy Juliana Ruiz Torres" hint="assets/foto.png">
-            <span className={`${mega} hero__title-in`} aria-hidden="true">
-              {[..."Portafolio"].map((c, i) => <span className="ln" key={i}><span className="ch" style={{ "--i": i }}>{c}</span></span>)}
-            </span>
-          </ArchPhoto>
+          {/* Arcos rosados translúcidos superpuestos (el título va por encima de todo, ver .hero__title) */}
+          <div className="arch arch--soft" aria-hidden="true" />
+          <i className="arch-veil arch-veil--side" aria-hidden="true" />
+          <i className="arch-veil arch-veil--dome" aria-hidden="true" />
           <Spheres />
         </Reveal>
 
